@@ -1,0 +1,36 @@
+<?php
+/**
+ * Database Connection Configuration
+ * Mahela & Aloka Wedding Invitation RSVP
+ *
+ * HOW TO CONFIGURE ON LIVE WEB HOSTING:
+ * 1. Create a MySQL Database and User in your hosting control panel (cPanel, InfinityFree, etc.)
+ * 2. Assign the user to the database with ALL PRIVILEGES.
+ * 3. Update the constants below with your hosting database credentials:
+ */
+
+define('DB_HOST', getenv('DB_HOST') ?: 'localhost'); // usually 'localhost' or an IP/hostname given by hosting
+define('DB_PORT', getenv('DB_PORT') ?: '3306');
+define('DB_NAME', getenv('DB_NAME') ?: 'wedding_rsvp_db'); // your live database name (e.g. epiz_12345_wedding)
+define('DB_USER', getenv('DB_USER') ?: 'root');            // your live database username
+define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : 'Nimagaming@69'); // your database password
+
+/**
+ * Get reusable PDO database connection
+ * @return PDO
+ * @throws PDOException
+ */
+function getDbConnection(): PDO {
+    static $pdo = null;
+    if ($pdo === null) {
+        $dsn = "mysql:host=" . DB_HOST . ";port=" . DB_PORT . ";dbname=" . DB_NAME . ";charset=utf8mb4";
+        $options = [
+            PDO::ATTR_ERRMODE            => PDO::ERRMODE_EXCEPTION,
+            PDO::ATTR_DEFAULT_FETCH_MODE => PDO::FETCH_ASSOC,
+            PDO::ATTR_EMULATE_PREPARES   => false,
+            PDO::MYSQL_ATTR_INIT_COMMAND => "SET NAMES utf8mb4 COLLATE utf8mb4_unicode_ci"
+        ];
+        $pdo = new PDO($dsn, DB_USER, DB_PASS, $options);
+    }
+    return $pdo;
+}

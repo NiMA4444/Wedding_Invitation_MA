@@ -1,0 +1,718 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="theme-color" content="#BC8887" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=5, viewport-fit=cover" />
+    <title>Wedding Invitation | Aloka &amp; Mahela</title>
+
+    <meta property="og:title" content="Wedding Celebration - Aloka &amp; Mahela">
+    <meta property="og:description" content="Wedding Celebration of Aloka &amp; Mahela on Wednesday, 20 January 2027 at Sleek Daffodil Hotel, Kegalle">
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="image/samantha-gades-x40Q9jrEVT0-unsplash.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <meta name="google" content="notranslate" />
+
+    <!-- Bulma Version 0.8.x-->
+    <link rel="stylesheet" href="https://unpkg.com/bulma@0.8.0/css/bulma.min.css" />
+    <link rel="stylesheet" href="https://unpkg.com/bulma-tooltip@0.1.5/dist/bulma-tooltip.min.css" />
+    <link rel="stylesheet" type="text/css" href="css/menikah.css?v=4.0" />
+    <link rel="stylesheet" type="text/css" href="css/jquery.countdown.css?v=2.3" />
+    <link rel="stylesheet" type="text/css" href="css/custom-responsive.css?v=4.0" />
+    
+    <!-- FontAwesome 5.15.4 CDN -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+    
+    <!-- AOS Animation CSS -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" />
+
+    <!-- jQuery & Countdown Script -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script src="js/jquery.coundown.js"></script>
+    <link rel="icon" type="image/png" href="image/favicon.png" />
+
+    <!-- Fail-safe Global Opening Script -->
+    <script>
+      function openInvitation(e) {
+        if (e && e.stopPropagation) e.stopPropagation();
+        var cover = document.getElementById("invitation-cover");
+        if (cover) {
+          cover.classList.add("opened");
+          cover.style.pointerEvents = "none";
+        }
+        document.body.classList.remove("cover-active");
+        
+        // Start Background Music safely
+        try {
+          var audio = document.getElementById("wedding-audio");
+          var musicBtn = document.getElementById("music-toggle-btn");
+          if (audio) {
+            audio.play().then(function() {
+              if (musicBtn) {
+                musicBtn.classList.add("is-playing");
+                musicBtn.innerHTML = '<i class="fas fa-compact-disc"></i>';
+              }
+            }).catch(function(err) {
+              console.log("Music play prevented:", err);
+            });
+          }
+        } catch (err) {}
+
+        // Refresh AOS
+        setTimeout(function() {
+          if (window.AOS) window.AOS.refresh();
+        }, 400);
+
+        // Remove cover from layout after ribbon untie animation
+        setTimeout(function() {
+          if (cover) cover.style.display = "none";
+        }, 2900);
+      }
+    </script>
+  </head>
+
+  <body class="cover-active">
+    <!-- Begin Opening Invitation Cover Screen with Full Cross Ribbon & Grand Gift Bow -->
+    <!-- =====================================================
+     ENVELOPE OPENING ANIMATION SCREEN
+     ===================================================== -->
+<!-- ============================================================
+     FANCY ENVELOPE OPENING ANIMATION
+     ============================================================ -->
+<div id="invitation-cover" class="invitation-cover">
+
+  <!-- Bokeh background lights -->
+  <div class="env-bg-bokeh">
+    <span class="bokeh b1"></span><span class="bokeh b2"></span>
+    <span class="bokeh b3"></span><span class="bokeh b4"></span>
+    <span class="bokeh b5"></span><span class="bokeh b6"></span>
+  </div>
+
+  <!-- Floating petals -->
+  <div class="env-petals">
+    <span class="fpetal fp1">🌸</span><span class="fpetal fp2">✦</span>
+    <span class="fpetal fp3">🌸</span><span class="fpetal fp4">❤</span>
+    <span class="fpetal fp5">✦</span><span class="fpetal fp6">🌸</span>
+    <span class="fpetal fp7">💍</span><span class="fpetal fp8">✦</span>
+  </div>
+
+  <!-- Label above envelope -->
+  <p class="env-top-label">You have received a special invitation</p>
+
+  <!-- ===== THE ENVELOPE ===== -->
+  <div class="env-stage" id="env-stage">
+
+    <!-- Back panel -->
+    <div class="env-back"></div>
+
+    <!-- Left triangle flap -->
+    <div class="env-side env-side-left"></div>
+    <!-- Right triangle flap -->
+    <div class="env-side env-side-right"></div>
+    <!-- Bottom triangle flap -->
+    <div class="env-side env-side-bottom"></div>
+
+    <!-- Top lid (3-D folds open) -->
+    <div class="env-lid" id="env-lid">
+      <div class="env-lid-inner"></div>
+    </div>
+
+    <!-- Front face with lining -->
+    <div class="env-front-face">
+      <!-- Decorative gold border lines -->
+      <div class="env-border-top"></div>
+      <div class="env-border-bottom"></div>
+      <!-- Monogram label on front -->
+      <div class="env-monogram">A &amp; M</div>
+    </div>
+
+    <!-- WAX SEAL (the clickable button in the middle) -->
+    <div class="env-wax-seal" id="btn-open-invitation" onclick="openInvitation(event)" title="Click to open your invitation">
+      <div class="env-seal-ring"></div>
+      <div class="env-seal-inner">
+        <svg viewBox="0 0 80 80" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <radialGradient id="sealGrad" cx="40%" cy="35%" r="60%">
+              <stop offset="0%" stop-color="#e8c95a"/>
+              <stop offset="45%" stop-color="#c9a84c"/>
+              <stop offset="100%" stop-color="#8a6a1f"/>
+            </radialGradient>
+          </defs>
+          <circle cx="40" cy="40" r="37" fill="url(#sealGrad)" stroke="#f5e08a" stroke-width="2.5"/>
+          <!-- Decorative ring -->
+          <circle cx="40" cy="40" r="30" fill="none" stroke="#f5e08a" stroke-width="1" stroke-dasharray="3 4"/>
+          <!-- A&M text -->
+          <text x="50%" y="38%" dominant-baseline="middle" text-anchor="middle"
+                font-family="Playfair Display,serif" font-size="13" fill="#3a1a0a" font-weight="bold" letter-spacing="1">A &amp; M</text>
+          <!-- small decorative stars -->
+          <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle"
+                font-family="serif" font-size="9" fill="#3a1a0a">✦ ✦ ✦</text>
+        </svg>
+      </div>
+      <!-- Pulse ring -->
+      <div class="env-seal-pulse"></div>
+      <!-- Label under seal -->
+      <div class="env-seal-hint">Tap to Open</div>
+    </div>
+
+    <!-- The invitation card inside the envelope -->
+    <div class="env-card-wrap" id="env-card-wrap">
+      <div class="env-card-content">
+        <div class="env-card-ornament">✦ &nbsp; ✦ &nbsp; ✦</div>
+        <p class="env-card-subtitle">WEDDING INVITATION</p>
+        <div class="env-card-rule"></div>
+        <h1 class="env-card-names">Aloka &amp; Mahela</h1>
+        <div class="env-card-rule"></div>
+        <p class="env-card-info">📅 Wednesday, 20 January 2027</p>
+        <p class="env-card-info">🕥 10:30 AM</p>
+        <div class="env-card-ornament" style="margin-top:12px">✦ &nbsp; ✦ &nbsp; ✦</div>
+        <div class="env-card-guest-block">
+          <span class="env-card-guest-label">Cordially Invited:</span>
+          <span class="env-card-guest-name" id="cover-guest-name">Valued Guest</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /.env-stage -->
+
+</div>
+<!-- End Opening Invitation Cover Screen -->
+
+    <!-- Floating Background Music Player -->
+    <audio id="wedding-audio" loop preload="none">
+      <source src="audio/wedding.mp3" type="audio/mp3">
+    </audio>
+    <div id="music-control" class="music-floating-btn" title="Toggle Wedding Music">
+      <button id="music-toggle-btn" class="music-btn" aria-label="Toggle Music" type="button">
+        <i class="fas fa-play"></i>
+      </button>
+    </div>
+
+    <!-- Scroll to Top Button -->
+    <div id="toTop" style="display: none;">
+      <a href="#home" aria-label="Back to Top"><i class="fas fa-chevron-up"></i></a>
+    </div>
+
+    <!-- Begin Header -->
+    <div class="header-wrapper" id="home">
+      <!-- Begin Hero -->
+      <section class="hero is-large">
+        <!-- Begin Mobile Nav -->
+        <nav class="navbar is-transparent is-hidden-desktop">
+          <!-- Begin Burger Menu -->
+          <div class="navbar-brand is-fixed-top">
+            <div class="navbar-burger burger" data-target="mobile-nav" aria-label="menu" aria-expanded="false">
+              <span></span>
+              <span></span>
+              <span></span>
+            </div>
+          </div>
+          <!-- End Burger Menu -->
+          <div id="mobile-nav" class="navbar-menu">
+            <div class="navbar-end">
+              <div class="navbar-item">
+                <a class="navbar-item" href="#home">Home</a>
+              </div>
+              <div class="navbar-item">
+                <a class="navbar-item" href="#schedule">Schedule</a>
+              </div>
+              <div class="navbar-item">
+                <a class="navbar-item" href="#venue">Venue</a>
+              </div>
+              <div class="navbar-item">
+                <a class="navbar-item" href="#preshoot">Pre-Shoot</a>
+              </div>
+              <div class="navbar-item">
+                <a class="navbar-item" href="#rsvp">RSVP</a>
+              </div>
+            </div>
+          </div>
+        </nav>
+        <!-- End Mobile Nav -->
+
+        <!-- Begin Hero Content-->
+        <div class="hero-body">
+          <div class="container has-text-centered">
+            <h1 class="subtitle">Wedding Invitation</h1>
+            <h2 class="title">Aloka &amp; Mahela</h2>
+            <h4 class="subtitle tempatwaktu">
+              Wednesday, 20 January 2027
+              <br />
+              10:30 AM
+              <br />
+              Sleek Daffodil Hotel, Kegalle
+            </h4>
+          </div>
+
+          <!-- Start Countdown -->       
+          <div>
+            <ul id="hitungmundur">
+              <li><span class="days">00</span><p class="days_text">Days</p></li>
+              <li class="separator">:</li>
+              <li><span class="hours">00</span><p class="hours_text">Hours</p></li>
+              <li class="separator">:</li>
+              <li><span class="minutes">00</span><p class="minutes_text">Minutes</p></li>
+              <li class="separator">:</li>
+              <li><span class="seconds">00</span><p class="seconds_text">Seconds</p></li>
+            </ul>
+            <div class="spasi"></div>
+            <script type="text/javascript">
+              // Target Wedding Date: 20 January 2027 at 10:30 AM
+              var harih = '01/20/2027 10:30:00';
+
+              $('#hitungmundur').countdown({
+                date: harih,
+                offset: +5.5, // Sri Lanka Timezone UTC+5:30
+                day: 'Day',
+                days: 'Days',
+                hour: 'Hour',
+                hours: 'Hours',
+                minute: 'Minute',
+                minutes: 'Minutes',
+                second: 'Second',
+                seconds: 'Seconds'
+              });
+            </script>  
+          </div>
+          <!-- End Countdown -->
+        </div>
+        <!-- End Hero Content-->
+
+        <!-- Begin Hero Menu -->
+        <div class="hero-foot">
+          <div class="hero-foot--wrapper">
+            <div class="columns">
+              <div class="column is-12 hero-menu-desktop has-text-centered">
+                <ul>
+                  <li class="is-active">
+                    <a href="#home">Home</a>
+                  </li>
+                  <li>
+                    <a href="#schedule">Schedule</a>
+                  </li>
+                  <li>
+                    <a href="#venue">Venue</a>
+                  </li>
+                  <li>
+                    <a href="#preshoot">Pre-Shoot</a>
+                  </li>
+                  <li>
+                    <a href="#rsvp">RSVP</a>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+        <!-- End Hero Menu -->
+      </section>
+      <!-- End Hero -->
+    </div>
+    <!-- End Header -->
+
+    <!-- Begin Main Content -->
+    <div class="main-content">
+      <!-- Begin regular-section-->
+      <section class="section-light no-padding-top regular-section has-text-centered has-vertically-aligned-content" id="regular-section">
+        <div data-aos="fade-up" data-aos-easing="linear">
+          <img src="image/divider-flower.png" class="divider has-text-centered" alt="Floral Ornament" style="max-height: 48px;">
+        </div>
+
+        <p class="bodytext" data-aos="fade-up" data-aos-easing="linear">
+          "Two souls with but a single thought, two hearts that beat as one."
+          <br /><br />
+          Together with their parents,
+          <br />
+          <strong>Aloka &amp; Mahela</strong>
+          <br />
+          request the pleasure of your company to celebrate their wedding.
+        </p>
+
+        <span class="space40px"></span>
+
+        <div data-aos="fade-up" data-aos-easing="linear">
+          <div class="nama-lengkap">Aloka</div>
+          <div class="ampersand">&amp;</div>
+          <div class="nama-lengkap">Mahela</div>
+        </div>
+
+        <span class="space40px"></span>
+        <div data-aos="fade-up" data-aos-easing="linear">
+          <img src="image/divider-leaves.png" class="divider has-text-centered" alt="Floral Divider">
+        </div>
+      </section>
+      <!-- End regular-section-->    
+      
+      <!-- Begin Schedule Section -->
+      <section class="section-dark" id="schedule">
+        <div class="container">
+          <div class="column is-12 regular-section" data-aos="fade-up" data-aos-easing="linear">
+            <h1 class="title has-text-centered section-title">Wedding Schedule</h1>
+          </div>
+          <div class="columns is-multiline" data-aos="fade-up" data-aos-easing="linear">
+            <div class="column is-4 has-vertically-aligned-content">
+              <div class="is-larger has-text-centered">
+                <div class="waktu tanggal-hari has-text-centered">Wednesday</div> 
+                <div class="waktu tanggal-angka has-text-centered">20</div>
+                <div class="waktu tanggal-bulan has-text-centered">January 2027</div>
+              </div>
+            </div>
+            <div class="column is-4 has-vertically-aligned-content">
+              <p class="waktu is-larger has-text-centered">
+                <strong>Wedding Ceremony</strong>
+                <br>
+                10:30 AM
+              </p>
+            </div>
+            <div class="column is-4 has-vertically-aligned-content">
+              <h1 class="waktu is-larger has-text-centered">
+                <strong>Celebration &amp; Lunch</strong>
+                <br>
+                Followed by Reception
+              </h1>
+            </div>
+          </div>
+        </div>
+        <div class="space40px"></div>
+        <div class="main-content has-text-centered" data-aos="fade-up" data-aos-easing="linear">
+          <a href="https://calendar.google.com/calendar/render?action=TEMPLATE&text=Wedding+of+Aloka+%26+Mahela&dates=20270120T050000Z/20270120T110000Z&details=Wedding+Celebration+of+Aloka+%26+Mahela+at+Sleek+Daffodil+Hotel&location=Sleek+Daffodil+Hotel,+Kegalle" target="_blank" class="button has-tooltip btn-cta" data-tooltip="Add to Calendar" data-aos="zoom-in">
+            <i class="far fa-calendar-plus"></i>
+            &nbsp;&nbsp;Add to Google Calendar
+          </a>
+        </div>
+      </section>
+      <!-- End Schedule Section -->
+
+      <!-- Begin Venue Section -->
+      <section class="section-darker" id="venue">
+        <div class="container">
+          <div class="column is-12 regular-section" data-aos="fade-up" data-aos-easing="linear">
+            <h1 class="title has-text-centered section-title">Venue &amp; Location</h1>
+            <p class="tempat is-larger has-text-centered">
+              <strong>Sleek Daffodil Hotel</strong>
+              <br>
+              Colombo - Kandy Road, Kegalle, Sri Lanka
+              <br>
+            </p>
+          </div>
+          <div class="section-map" data-aos="fade-up" data-aos-easing="linear">
+            <iframe src="https://maps.google.com/maps?q=Sleek+Daffodil+Hotel+Kegalle&t=&z=16&ie=UTF8&iwloc=&output=embed" width="100%" height="450" frameborder="0" style="border:0;" allowfullscreen="" loading="lazy"></iframe>
+          </div>
+          <div class="space40px"></div>
+          <div class="has-text-centered" data-aos="fade-up" data-aos-easing="linear">
+            <a href="https://maps.app.goo.gl/gbvgMqaReUdC12YM8" class="button btn-cta" target="_blank" data-aos="zoom-in">
+              <i class="far fa-directions"></i>
+              &nbsp;&nbsp;Open in Google Maps
+            </a>
+          </div>
+        </div>
+      </section>
+      <!-- End Venue Section -->
+
+      <!-- Begin Pre-Shoot Gallery Section (Photos & Video) -->
+      <section class="section-light regular-section" id="preshoot">
+        <div class="container">
+          <div class="columns is-multiline">  
+            <div class="column has-text-centered is-12 prolog">
+              <h1 class="title has-text-centered section-title" data-aos="fade-up" data-aos-easing="linear">Pre-Shoot Gallery</h1>
+              <p class="preshoot-subtitle" data-aos="fade-up" data-aos-easing="linear">
+                "Moments frozen in time, capturing our journey of love and laughter before the big day."
+              </p>
+            </div>
+          </div>
+
+          <!-- Pre-Shoot Video Feature -->
+          <div class="preshoot-video-container" data-aos="zoom-in" data-aos-easing="linear">
+            <div class="video-card">
+              <div class="video-card-header">
+                <span class="video-tag"><i class="fas fa-video"></i> Pre-Wedding Cinema</span>
+                <h3 class="video-title">Our Pre-Shoot Film</h3>
+              </div>
+              <div class="video-wrapper">
+                <!-- Video Player: Change YouTube embed URL or replace with <video controls> -->
+                <iframe 
+                  src="https://www.youtube.com/embed/ScMzIvxBSi4?rel=0" 
+                  title="Wedding Pre-Shoot Highlights" 
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                  allowfullscreen>
+                </iframe>
+              </div>
+              <p class="video-hint"><i class="fas fa-play-circle"></i> Click to play our pre-shoot video in full HD</p>
+            </div>
+          </div>
+
+          <div class="space40px"></div>
+
+          <!-- Pre-Shoot Photo Gallery Grid -->
+          <div class="preshoot-gallery-title has-text-centered" data-aos="fade-up" data-aos-easing="linear">
+            <span class="gallery-tag"><i class="fas fa-camera-retro"></i> Photo Highlights</span>
+          </div>
+
+          <div class="preshoot-gallery-grid" data-aos="fade-up" data-aos-easing="linear">
+            <!-- Photo 1 -->
+            <div class="preshoot-item" onclick="openLightbox('image/samantha-gades-x40Q9jrEVT0-unsplash.jpg', 'Golden Hour Romance')">
+              <div class="preshoot-img-box">
+                <img src="image/samantha-gades-x40Q9jrEVT0-unsplash.jpg" alt="Golden Hour Romance" loading="lazy" />
+                <div class="preshoot-overlay">
+                  <span class="zoom-icon"><i class="fas fa-search-plus"></i></span>
+                  <span class="preshoot-caption">Golden Hour Romance</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo 2 -->
+            <div class="preshoot-item" onclick="openLightbox('image/jeremy-wong-weddings-K8KiCHh4WU4-unsplash.jpg', 'Under The Canopy')">
+              <div class="preshoot-img-box">
+                <img src="image/jeremy-wong-weddings-K8KiCHh4WU4-unsplash.jpg" alt="Under The Canopy" loading="lazy" />
+                <div class="preshoot-overlay">
+                  <span class="zoom-icon"><i class="fas fa-search-plus"></i></span>
+                  <span class="preshoot-caption">Under The Canopy</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo 3 -->
+            <div class="preshoot-item" onclick="openLightbox('image/beatriz-perez-moya-M2T1j-6Fn8w-unsplash.jpg', 'Whispers of Love')">
+              <div class="preshoot-img-box">
+                <img src="image/beatriz-perez-moya-M2T1j-6Fn8w-unsplash.jpg" alt="Whispers of Love" loading="lazy" />
+                <div class="preshoot-overlay">
+                  <span class="zoom-icon"><i class="fas fa-search-plus"></i></span>
+                  <span class="preshoot-caption">Whispers of Love</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo 4 -->
+            <div class="preshoot-item" onclick="openLightbox('image/jeremy-wong-weddings-464ps_nOflw-unsplash.jpg', 'A Lifetime Promise')">
+              <div class="preshoot-img-box">
+                <img src="image/jeremy-wong-weddings-464ps_nOflw-unsplash.jpg" alt="A Lifetime Promise" loading="lazy" />
+                <div class="preshoot-overlay">
+                  <span class="zoom-icon"><i class="fas fa-search-plus"></i></span>
+                  <span class="preshoot-caption">A Lifetime Promise</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo 5 -->
+            <div class="preshoot-item" onclick="openLightbox('image/evelina-friman-hw_sKmjb0ns-unsplash.jpg', 'Together Forever')">
+              <div class="preshoot-img-box">
+                <img src="image/evelina-friman-hw_sKmjb0ns-unsplash.jpg" alt="Together Forever" loading="lazy" />
+                <div class="preshoot-overlay">
+                  <span class="zoom-icon"><i class="fas fa-search-plus"></i></span>
+                  <span class="preshoot-caption">Together Forever</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Photo 6 -->
+            <div class="preshoot-item" onclick="openLightbox('image/nathan-dumlao-5BB_atDT4oA-unsplash.jpg', 'Ocean Breeze')">
+              <div class="preshoot-img-box">
+                <img src="image/nathan-dumlao-5BB_atDT4oA-unsplash.jpg" alt="Ocean Breeze" loading="lazy" />
+                <div class="preshoot-overlay">
+                  <span class="zoom-icon"><i class="fas fa-search-plus"></i></span>
+                  <span class="preshoot-caption">Ocean Breeze</span>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="space40px"></div>
+          <div data-aos="fade-up" data-aos-easing="linear">
+            <img src="image/divider-leaves.png" class="divider has-vertically-align" alt="Floral Divider">
+          </div> 
+          <div class="space40px"></div>
+        </div>
+      </section>
+      <!-- End Pre-Shoot Gallery Section -->
+
+      <!-- Lightbox Modal for Full View Photos -->
+      <div id="gallery-lightbox" class="gallery-lightbox" onclick="closeLightbox()">
+        <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+          <img id="lightbox-img" src="" alt="Enlarged Pre-Shoot Photo" />
+          <p id="lightbox-caption" class="lightbox-caption"></p>
+        </div>
+      </div>
+
+      <!-- Begin RSVP Section -->
+      <section class="section-dark contact" id="rsvp">
+        <div class="container">
+          <div class="columns is-multiline">          
+            <div class="column is-12 prolog">
+              <h1 class="title has-text-centered section-title" data-aos="fade-up" data-aos-easing="linear">RSVP &amp; Confirmation</h1>
+            </div>
+            <div class="column is-12 prolog has-text-centered" data-aos="fade-up" data-aos-easing="linear">
+              <p class="h2 subtitle" style="max-width: 680px; margin: 0 auto 30px;">
+                Your presence and warm blessings will make our special day complete! Please kindly let us know if you will be celebrating with us.
+              </p>
+            </div>
+
+            <!-- Creative RSVP Form Card -->
+            <div class="column is-8 is-offset-2" data-aos="zoom-in" data-aos-easing="linear">
+              <div class="rsvp-card">
+                <form id="rsvp-form" onsubmit="handleRsvpSubmit(event)">
+                  
+                  <!-- Creative Attendance Decision Buttons -->
+                  <div class="field">
+                    <label class="label rsvp-label">Will you be celebrating with us?</label>
+                    <div class="attendance-options">
+                      <!-- Option 1: Yes -->
+                      <div class="attendance-btn-option is-selected" id="option-yes" onclick="selectAttendance('attending')">
+                        <div class="option-icon"><i class="fas fa-glass-cheers"></i></div>
+                        <div class="option-title">Joyfully Accepts</div>
+                        <div class="option-desc">Yes, I'll be there to celebrate! ðŸ¥‚</div>
+                        <div class="option-check"><i class="fas fa-check-circle"></i></div>
+                      </div>
+
+                      <!-- Option 2: No -->
+                      <div class="attendance-btn-option" id="option-no" onclick="selectAttendance('declined')">
+                        <div class="option-icon"><i class="fas fa-envelope-open-text"></i></div>
+                        <div class="option-title">Regretfully Declines</div>
+                        <div class="option-desc">Will celebrate in spirit from afar ðŸ’Œ</div>
+                        <div class="option-check"><i class="fas fa-check-circle"></i></div>
+                      </div>
+                    </div>
+                    <input type="hidden" id="attendance-status" name="attendance" value="attending" required>
+                  </div>
+
+                  <!-- Name Input -->
+                  <div class="field">
+                    <label class="label rsvp-label" for="guest-full-name">Your Full Name</label>
+                    <div class="control has-icons-left">
+                      <input class="input rsvp-input" type="text" id="guest-full-name" name="name" placeholder="Enter your full name" required>
+                      <span class="icon is-small is-left">
+                        <i class="fas fa-user"></i>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Phone / WhatsApp Input -->
+                  <div class="field">
+                    <label class="label rsvp-label" for="guest-phone">Phone / WhatsApp Number</label>
+                    <div class="control has-icons-left">
+                      <input class="input rsvp-input" type="tel" id="guest-phone" name="phone" placeholder="e.g. 077 123 4567">
+                      <span class="icon is-small is-left">
+                        <i class="fas fa-phone-alt"></i>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Number of Guests Attending -->
+                  <div class="field" id="guest-count-container">
+                    <label class="label rsvp-label" for="guest-count">Number of Guests</label>
+                    <div class="control has-icons-left">
+                      <div class="select is-fullwidth rsvp-select-wrapper">
+                        <select class="rsvp-input" id="guest-count" name="guests">
+                          <option value="1">1 Person (Just Me)</option>
+                          <option value="2">2 Persons</option>
+                          <option value="3">3 Persons</option>
+                          <option value="4">4 Persons</option>
+                          <option value="5+">5+ Persons</option>
+                        </select>
+                      </div>
+                      <span class="icon is-small is-left">
+                        <i class="fas fa-user-friends"></i>
+                      </span>
+                    </div>
+                  </div>
+
+                  <!-- Wishes / Message Input -->
+                  <div class="field">
+                    <label class="label rsvp-label" for="guest-message">Wishes &amp; Blessings</label>
+                    <div class="control">
+                      <textarea class="textarea rsvp-input" id="guest-message" name="message" rows="3" placeholder="Write your warm wishes for the couple..."></textarea>
+                    </div>
+                  </div>
+
+                  <!-- Submit Button -->
+                  <div class="field has-text-centered" style="margin-top: 25px;">
+                    <button type="submit" id="btn-submit-rsvp" class="btn-rsvp-submit">
+                      <span id="btn-submit-text"><i class="fas fa-paper-plane"></i> Confirm Attendance ðŸ¥‚</span>
+                    </button>
+                  </div>
+                </form>
+
+                <!-- Success Confirmation Message -->
+                <div id="rsvp-success-box" class="rsvp-success-box" style="display: none;">
+                  <div class="success-icon"><i class="fas fa-check-circle"></i></div>
+                  <h3 class="success-title">Thank You!</h3>
+                  <p class="success-desc" id="success-desc-text">
+                    Your response has been joyfully recorded. We look forward to celebrating together!
+                  </p>
+                  <button type="button" class="btn-rsvp-edit" onclick="resetRsvpForm()">
+                    <i class="fas fa-redo"></i> Update Response
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div class="column is-12 prolog has-text-centered" data-aos="fade-up" data-aos-easing="linear">
+              <p class="rsvp-alt-text">Need to contact us directly? Reach out via WhatsApp:</p>
+     
+              <a href="https://api.whatsapp.com/send?phone=94770000000&text=Dear%20Aloka%20%26%20Mahela%2C%20I%20will%20happily%20attend%20your%20wedding!" class="button btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                &nbsp;&nbsp;Message Bride (Aloka)
+              </a>
+              
+              <a href="https://api.whatsapp.com/send?phone=94770000000&text=Dear%20Aloka%20%26%20Mahela%2C%20I%20will%20happily%20attend%20your%20wedding!" class="button btn-whatsapp" target="_blank">
+                <i class="fab fa-whatsapp"></i>
+                &nbsp;&nbsp;Message Groom (Mahela)
+              </a>
+
+              <div class="space40px"></div>
+              <div data-aos="fade-up" data-aos-easing="linear">
+                <img src="image/divider-leaves.png" class="divider has-text-centered" alt="Floral Divider">
+              </div>
+              <div class="space40px"></div>
+
+              <p class="h2 subtitle" data-aos="fade-up" data-aos-easing="linear">
+                With all our love,
+                <br>
+                <strong style="color: #996E6D; font-size: 1.35rem;">Aloka &amp; Mahela</strong>
+                <br><br>
+                <a class="instagram" href="https://instagram.com" target="_blank">
+                  <i class="fab fa-instagram"></i> @aloka_and_mahela
+                </a>
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+      <!-- End RSVP Section -->
+    </div>
+    <!-- End Main Content -->
+
+    <!-- Begin Footer -->
+    <div class="footer">
+      <div class="container">
+        <p class="has-vertically-align">&copy; 2027 Aloka &amp; Mahela. Created with love for our wedding day.</p>
+      </div>
+    </div>
+    <!-- End Footer -->
+
+    <!-- Main JavaScript -->
+    <script src="js/menikah.js?v=4.0"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+    <script>
+      $(document).ready(function() {
+        if (window.AOS) {
+          AOS.init({
+            easing: "ease-out",
+            duration: 800,
+            once: false,
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
+
+
+
+
+
