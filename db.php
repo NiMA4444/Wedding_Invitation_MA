@@ -9,11 +9,11 @@
  * 3. Update the constants below with your hosting database credentials:
  */
 
-define('DB_HOST', getenv('DB_HOST') ?: 'localhost'); // usually 'localhost' or an IP/hostname given by hosting
+define('DB_HOST', getenv('DB_HOST') ?: 'sql307.infinityfree.com'); // usually 'localhost' or an IP/hostname given by hosting
 define('DB_PORT', getenv('DB_PORT') ?: '3306');
-define('DB_NAME', getenv('DB_NAME') ?: 'wedding_rsvp_db'); // your live database name (e.g. epiz_12345_wedding)
+define('DB_NAME', getenv('DB_NAME') ?: 'if0_43160333_wedding_invite_'); // your live database name (e.g. epiz_12345_wedding)
 define('DB_USER', getenv('DB_USER') ?: 'root');            // your live database username
-define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : 'Nimagaming@69'); // your database password
+define('DB_PASS', getenv('DB_PASS') !== false ? getenv('DB_PASS') : 'VlUuXidSJi8zb'); // your database password
 
 /**
  * Get reusable PDO database connection
